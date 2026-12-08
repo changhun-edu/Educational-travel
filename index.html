@@ -553,6 +553,7 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
 .fbox dd{margin:0;color:var(--ink-2)}
 .foot p.credit a{color:var(--ink-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .foot p.credit a:hover{color:var(--pine)}
+.attlink{display:inline-block;margin-top:4px;color:var(--pine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .wizgo{display:block;width:100%;text-align:left;background:var(--answer);border:1px dashed var(--line);
   border-radius:12px;padding:14px 16px;margin-top:16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .wizgo b{color:var(--pine)}
@@ -633,6 +634,7 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
         <p><b>전국 공통</b> (학교생활기록부 기재요령)<br>학원 수강(예술·체육계 포함) · 해외 어학연수 · 학칙에서 정한 기간을 넘긴 결석</p>
         <p><b>광주 운영 요령</b><br>시험 준비나 자율학습을 위한 스터디카페·독서실 이용 · 노래나 경연 등 각종 대회 개인 참가 · 대가를 받는 시간제 노동 · 허가받은 기간을 넘긴 결석</p>
         <p>다른 지역은 학칙에 따라 다를 수 있습니다.</p>
+        <p><a class="attlink" href="https://stattendance.vercel.app/?q=%EB%AF%B8%EC%9D%B8%EC%A0%95%EA%B2%B0%EC%84%9D" target="_blank" rel="noopener">출결 한눈에서 미인정 결석 알아보기 ↗</a></p>
       </div>
     </details>
 
@@ -699,7 +701,8 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
         다만 4교시 안에 일과가 끝나는 날은 반일이 아니라 1일로 처리됩니다.</p>
       <h4>신청서를 안 내고 다녀오면요?</h4>
       <p>사전 허가를 받지 않은 교외체험학습은 <b>미인정 결석</b>으로 처리되는 것이 원칙입니다.
-        다녀온 뒤에는 결과보고서도 내야 출석으로 인정됩니다.</p>
+        다녀온 뒤에는 결과보고서도 내야 출석으로 인정됩니다.
+        <a class="attlink" href="https://stattendance.vercel.app/?q=%EB%AF%B8%EC%9D%B8%EC%A0%95%EA%B2%B0%EC%84%9D" target="_blank" rel="noopener">출결 한눈에서 미인정 결석 알아보기 ↗</a></p>
     </div>
   </details>
 
@@ -2054,7 +2057,12 @@ function judge(){
     h = '<div class="verdict ' + (lv ? VCLS[lv] : "mid") + '">적어 주신 내용은 <b>' + c.t + "</b> 사례로 보입니다. " +
         (lv ? '<span class="vb ' + lv + '">' + LV[lv].b + "</span> " + LV[lv].d
             : "상황에 따라 판정이 달라집니다.") +
-        ' <button type="button" class="btn link" id="vMore">판별기에서 자세히 보기</button></div>';
+        ' <button type="button" class="btn link" id="vMore">판별기에서 자세히 보기</button>' +
+        (function(){
+          var k = lv === "no" ? "no" : (lv === "other" ? c.do : null);
+          return k && ATT[k] ? ' · <a class="attlink" href="' + ATT_URL + "/?q=" + encodeURIComponent(ATT[k][0]) +
+                 '" target="_blank" rel="noopener">출결 한눈에 ↗</a>' : "";
+        })() + "</div>";
   } else if (state.reason === "그 밖의 사유"){
     h = '<div class="verdict mid">‘그 밖의 사유’는 학교(원)장이 인정하는 체험활동일 때만 허가됩니다. 판별기에서 비슷한 사례를 찾아보거나 담임 선생님과 먼저 상의해 보세요.</div>';
   } else if (state.reason){
@@ -2244,7 +2252,6 @@ var CASES = [
 
 /* ---- 가정사 ---- */
 {id:"wedding", hint:"형제·자매 → 경조사 출석인정 · 친척 ○", c:"fam", t:"가족 결혼식", f:"친·인척 방문",
- link:{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},
  k:"결혼식 결혼 웨딩 예식 언니결혼 오빠결혼 누나결혼 형결혼 삼촌결혼 이모결혼 고모결혼 사촌결혼",
  v:"other", s:"누구의 결혼식이냐에 따라 처리가 달라집니다.",
  q:{q:"누구의 결혼식인가요?", o:[
@@ -2252,7 +2259,6 @@ var CASES = [
    {l:"삼촌·이모·사촌 등 친척이에요", v:"ok", s:"경조사 출석인정 범위 밖이므로 ‘친·인척 방문’ 체험학습으로 신청합니다."}]},
  L:["FUN","KIND"]},
 {id:"funeral", do:"fun", ans:"경조사 출석인정", c:"fam", t:"장례식·조문", f:"",
- link:{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},
  k:"장례 장례식 조문 문상 발인 돌아가셔 돌아가심 사망 할머니상 할아버지상 상을당 부고",
  v:"other", s:"가족의 사망은 경조사 출석인정결석입니다. 관계에 따라 인정 일수가 다르니 출결 한눈에서 확인하세요. 인정 범위 밖의 친척이라면 담임 선생님께 처리 방법을 문의하세요.",
  how:["위독해 미리 결석했다가 사망한 경우도 인정 범위 안에서 경조사로 처리할 수 있습니다."],
@@ -2346,9 +2352,9 @@ var WIZ = [
   {q:"돈을 내고 배우는 수업(학원·레슨·캠프·어학연수)이거나, 돈을 받는 일인가요?",
    o:[["네","no","학원 수강·어학연수 같은 사교육이나 대가를 받는 일은 교외체험학습으로 허가되지 않습니다."],["아니요",1]]},
   {q:"몸이 아프거나, 치료·감염병 때문인가요?",
-   o:[["네","other","질병결석(진단서 등 증빙)이나 감염병 등교중지(출석인정결석) 절차로 처리합니다.",0,null,null,"질병결석·등교중지"],["아니요",2]]},
+   o:[["네","other","질병결석(진단서 등 증빙)이나 감염병 등교중지(출석인정결석) 절차로 처리합니다.",0,null,"sick","질병결석·등교중지"],["아니요",2]]},
   {q:"가족의 결혼·장례, 가족 돌봄 같은 집안 사정인가요?",
-   o:[["네","other","가족 경조사는 출석인정결석, 가족 돌봄 같은 부득이한 사정은 학교장 승인을 받는 기타결석으로 처리합니다. 담임 선생님께 알려 주세요.",0,null,{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},"경조사 출석인정·기타결석"],["아니요",3]]},
+   o:[["네","other","가족 경조사는 출석인정결석, 가족 돌봄 같은 부득이한 사정은 학교장 승인을 받는 기타결석으로 처리합니다. 담임 선생님께 알려 주세요.",0,null,"fun","경조사 출석인정·기타결석"],["아니요",3]]},
   {q:"어디서 무엇을 보고 배우는지 학습계획서에 적을 수 있나요?",
    o:[["네",4],["딱히 배우는 것은 없어요","no","보고 배우는 활동이 없으면 ‘교육상 필요’를 인정받기 어렵습니다. 주말이나 방학을 이용하세요.",1]]},
   {q:"보호자(또는 인솔을 맡길 성인)가 함께하나요?",
@@ -2469,16 +2475,32 @@ var STEPS = {
   no:["이 일로는 체험학습을 신청하지 않아요.","주말이나 방학처럼 수업이 없는 날을 이용해요.","그대로 결석하면 미인정 결석으로 처리돼요."],
   other:["담임 선생님께 미리 알려요.","학교가 안내하는 서류를 내요."],
   rep:["대회 일정을 담임 선생님께 알려요.","학교(지도 교사)가 공문이나 참가 확인서로 처리해요."],
-  fun:["담임 선생님께 바로 알려요.","학교가 요청하면 청첩장·부고 같은 증빙을 내요.","인정 일수는 관계마다 달라요. 출결 한눈에서 확인하세요."],
+  fun:["담임 선생님께 바로 알려요.","학교가 요청하면 청첩장·부고 같은 증빙을 내요.","인정 일수는 관계마다 달라요. 아래 출결 한눈에서 확인하세요."],
   etc:["미리 담임 선생님께 사정을 알려요.","결석신고서를 내고 학교(원)장의 승인을 받아요."],
   move:["전출할 날을 담임 선생님과 정해요.","새 주소지로 전입신고를 하고 새 학교로 전학 절차를 밟아요."],
   sick:["결석을 시작한 날부터 5일 이내(토·일·공휴일·재량휴업일 빼고)에 결석신고서를 내요.","진단서나 진료확인서 같은 증빙을 붙여요."],
   quar:["병원에서 감염병 진단서(소견서)를 받아요.","담임 선생님께 알리고 등교중지 기간을 확인해요.","등교할 때 학교가 안내하는 서류를 내요."]
 };
+/* 출결 처리가 필요한 판정은 「출결 한눈에」의 해당 내용으로 잇는다 (?q= 로 그 자리를 찾아 줌) */
+var ATT_URL = "https://stattendance.vercel.app";
+var ATT = {
+  sick:["질병결석","질병결석 처리 방법 보기"],
+  quar:["등교중지","등교중지 출석인정 보기"],
+  fun:["경조사","경조사 인정 일수 보기"],
+  etc:["기타결석","기타결석 처리 방법 보기"],
+  rep:["출석인정","출석인정결석 알아보기"],
+  no:["미인정결석","미인정 결석이 되면 어떻게 되나요"]
+};
+function attLink(key){
+  var a = ATT[key]; if (!a) return "";
+  return '<a class="btn outline" href="' + ATT_URL + "/?q=" + encodeURIComponent(a[0]) +
+         '" target="_blank" rel="noopener">출결 한눈에 · ' + a[1] + " ↗</a>";
+}
 function panel(res, c, solo){
   var v = res.v, g = VG[v];
   var head = v === "other" ? (res.r || c.ans || "다른 절차로 처리해요") : (res.soft ? "허가되기 어려워요" : HEAD[v]);
-  var steps = STEPS[res.do || (res === c ? c.do : null) || v];
+  var key = res.do || (res === c ? c.do : null);
+  var steps = STEPS[key || v];
   var gj = res.gj || c.gj;
   var h = '<div class="pan ' + g + (solo ? " solo" : "") + '">' +
           '<p class="pk">' + sym(g) + LV[v].b + "</p><h3>" + esc(head) + "</h3>" +
@@ -2486,8 +2508,7 @@ function panel(res, c, solo){
           (gj ? '<p class="gjnote"><span class="gjtag">광주 청사</span>' + esc(gj) + "</p>" : "") +
           '<p class="do">이렇게 하세요</p><ol class="steps">' +
           steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
-  var lk = res.link || (v === "other" && c.link);
-  if (lk) h += '<a class="btn outline" href="' + lk.u + '" target="_blank" rel="noopener">' + esc(lk.t) + " ↗</a>";
+  h += attLink(v === "no" ? "no" : (v === "other" ? key : null));
   if (v === "ok" || v === "judge") h += '<button type="button" class="btn use-it">이 사유로 날짜 고르기</button>';
   if (v === "judge"){
     h += '<details class="more"><summary>학교(원)장이 살펴보는 것</summary><div class="body"><ul class="howl">' +
@@ -2534,7 +2555,7 @@ function renderCase(){
       h += '<p class="pickq">' + (i + 1) + ". " + esc(W.q) + '</p><div class="branches">';
       W.o.forEach(function(o, j){
         var fin = typeof o[1] !== "number";
-        var r = fin ? {l:o[0], v:o[1], s:o[2], soft:o[3], gj:o[4], link:o[5], f:"그 밖의 사유"} : null;
+        var r = fin ? {l:o[0], v:o[1], s:o[2], soft:o[3], gj:o[4], do:o[5] || undefined, f:"그 밖의 사유"} : null;
         if (fin && r.v === "other") r.r = o[6] || "다른 절차";
         var on = pick === j;
         if (fin){
