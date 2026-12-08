@@ -94,7 +94,7 @@ body{
   font-size:15px;line-height:1.6;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
 }
-.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
 #pick{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 #pick .foot{margin-top:auto}
 .pad-bottom{height:calc(var(--bar) + 24px + env(safe-area-inset-bottom))}
@@ -185,7 +185,7 @@ header p.lede b{color:var(--ink);font-weight:600}
 }
 #bar::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;
   background:linear-gradient(to top, var(--paper), transparent);pointer-events:none}
-#bar .inner{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:48px}
+#bar .inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:48px}
 #bar .msg{flex:1;font-size:13px;color:var(--ink-2);line-height:1.45}
 #bar .msg b{display:block;font-size:20px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
 #bar .msg b.late{color:var(--clay)}
@@ -392,13 +392,11 @@ p.range{font-size:12px;color:var(--ink-3);margin:4px 0 0;letter-spacing:.01em}
 #lic a{color:var(--pine)}
 
 @media (min-width:760px){
-  .wrap{max-width:560px}
-  /* 교사가 PC 로 여는 화면은 좁은 띠로 두지 않는다 */
-  #admin.wrap{max-width:760px;display:grid;grid-template-columns:1fr 1fr;
+  /* 모든 화면은 .wrap 의 720px 하나로 통일한다 */
+  #admin.wrap{display:grid;grid-template-columns:1fr 1fr;
     gap:0 16px;align-items:start}
   #admin > header,#admin > #mk,#admin > #linkBox,#admin > .foot{grid-column:1/-1}
   #admin .card{margin-top:12px}
-  #cal-edit.wrap{max-width:640px}
 }
 
 /* ---- 불러오는 동안 자리를 잡아둔다 ---- */
@@ -437,6 +435,45 @@ p.range{font-size:12px;color:var(--ink-3);margin:4px 0 0;letter-spacing:.01em}
 .scopelab b{color:var(--ink);font-weight:600}
 
 /* ---------- 체험학습 판별기 ---------- */
+/* 사례 화면: 갈림길 표 → 누르면 결론·할 일 펼침 */
+.branches{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.br{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.br.on.ok{border-color:var(--pine)} .br.on.mix{border-color:var(--note)}
+.br.on.no{border-color:var(--clay)} .br.on.other{border-color:var(--ink-3)}
+.br > button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 14px;
+  background:none;border:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.br .bl{flex:1;min-width:0;font-size:15px;font-weight:500;line-height:1.45}
+.br .bl small{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.br.ok .bl small{color:var(--pine)} .br.mix .bl small{color:var(--note)}
+.br.no .bl small{color:var(--clay)} .br.other .bl small{color:var(--ink-2)}
+.br .chev{flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink-3);border-bottom:2.5px solid var(--ink-3);
+  transform:rotate(45deg);margin:-5px 4px 0 0;transition:transform .15s}
+.br.on .chev{transform:rotate(-135deg);margin-top:4px}
+.pan{padding:16px 16px 18px}
+.pan.ok{background:var(--pine-soft)} .pan.mix{background:var(--note-soft)}
+.pan.no{background:var(--clay-soft)} .pan.other{background:var(--press)}
+.br .pan{border-top:1px solid var(--line)}
+.pan.solo{border-radius:16px;margin-top:16px;border-left:6px solid}
+.pan.solo.ok{border-color:var(--pine)} .pan.solo.mix{border-color:var(--note)}
+.pan.solo.no{border-color:var(--clay)} .pan.solo.other{border-color:var(--ink-3)}
+.pan .pk{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.pan h3{font-family:var(--serif);font-size:22px;font-weight:700;margin:6px 0 0;letter-spacing:-.02em;line-height:1.35}
+.pan.ok h3{color:var(--pine)} .pan.mix h3{color:var(--note)} .pan.no h3{color:var(--clay)} .pan.other h3{color:var(--ink)}
+.pan p.s{font-size:14px;color:var(--ink);margin:8px 0 0;line-height:1.7}
+.pan .gjnote{background:var(--card)}
+.pan .do{font-size:12.5px;font-weight:700;color:var(--ink-2);margin:16px 0 8px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:0 0 0 32px;margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--ink)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--ink-3);font-size:12px;font-weight:700;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center}
+.pan .btn{margin-top:12px}
+details.more{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+details.more > summary{padding:12px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+details.more .body{padding:0 14px 12px}
+.pickq{font-size:14px;font-weight:600;margin:16px 0 0}
+.pickq small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:2px}
 /* 달력 화면 머리의 판별기 입구: 달력 다음으로 눈에 띄게 */
 .chkentry{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 4px;padding:14px 16px;
   min-height:64px;border:1.5px solid var(--pine);border-radius:14px;background:var(--pine-soft);
@@ -464,18 +501,51 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
 .vb.other{background:var(--press);color:var(--ink-2);border:1px solid var(--line)}
 .vb.mix{background:transparent;color:var(--ink-2);border:1px dashed var(--ink-3)}
 .hit .vb{margin-left:auto}
-.cats{display:flex;gap:4px;overflow-x:auto;margin:12px -16px 4px;padding:0 16px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;font:inherit;font-size:13px;min-height:40px;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
-.cats button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 4px;font-size:11px;color:var(--ink-3)}
-.legend span{display:inline-flex;align-items:center;gap:4px}
-.cgroup{font-size:12px;font-weight:600;color:var(--ink-3);margin:20px 0 8px;letter-spacing:.02em}
+/* 판별기 목록: 검색 → 자주 찾는 사례 → 판정별 네 칸 */
+.sym{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  border-radius:50%;font-size:12px;font-weight:700;color:#fff;line-height:1}
+.sym.ok{background:var(--pine)} .sym.mix{background:var(--note)} .sym.no{background:var(--clay)} .sym.other{background:var(--ink-3)}
+.fqlab{font-size:12px;font-weight:600;color:var(--ink-2);margin:20px 0 8px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}
+.vchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:14px;color:var(--ink);cursor:pointer;
+  text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.vchip:active{transform:scale(.97)}
+.vchip.ok{border-color:var(--pine)} .vchip.mix{border-color:var(--note)} .vchip.no{border-color:var(--clay)}
+.vchip small{font-size:11.5px;color:var(--ink-3)}
+.allbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:20px;min-height:48px;
+  border:1.5px solid var(--ink);border-radius:12px;background:var(--card);font:inherit;font-size:15px;font-weight:600;
+  color:var(--ink);cursor:pointer}
+.allbtn::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;
+  transform:rotate(45deg);margin:-4px 0 0 4px}
+.allbtn.open::after{transform:rotate(-135deg);margin:4px 0 0 4px}
+.vgroup{border-radius:16px;padding:16px 14px 14px;margin-top:12px;border-left:6px solid}
+.vgroup.ok{background:var(--pine-soft);border-color:var(--pine)}
+.vgroup.mix{background:var(--note-soft);border-color:var(--note)}
+.vgroup.no{background:var(--clay-soft);border-color:var(--clay)}
+.vgroup.other{background:var(--press);border-color:var(--ink-3)}
+.vgroup h3{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.vgroup.ok h3{color:var(--pine)} .vgroup.mix h3{color:var(--note)} .vgroup.no h3{color:var(--clay)}
+.vgroup h3 em{font-style:normal;font-size:12px;font-weight:500;color:var(--ink-3);margin-left:auto}
+.vgroup p.gd{font-size:12.5px;color:var(--ink-2);margin:4px 0 12px;line-height:1.6}
+.vgroup .vchip{border-color:transparent}
+.mcard{display:block;width:100%;text-align:left;background:var(--card);border:none;border-radius:12px;
+  padding:12px 14px;margin-top:8px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.mcard:first-of-type{margin-top:0}
+.mcard b{display:block;font-size:15px;font-weight:600}
+.mcard span.hint{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.55}
+.rcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;
+  font:inherit;color:var(--ink);cursor:pointer;min-height:56px}
+.rcard.ok{border-left-color:var(--pine)} .rcard.mix{border-left-color:var(--note)}
+.rcard.no{border-left-color:var(--clay)} .rcard.other{border-left-color:var(--ink-3)}
+.rcard .tx{flex:1;min-width:0}
+.rcard .tx b{display:block;font-size:15px;font-weight:600}
+.rcard .tx span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.5}
 .wizgo{display:block;width:100%;text-align:left;background:var(--answer);border:1px dashed var(--line);
   border-radius:12px;padding:14px 16px;margin-top:16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .wizgo b{color:var(--pine)}
-.ccat{font-size:12px;color:var(--ink-3);margin:8px 0 2px}
+.ccat{font-size:12px;color:var(--ink-3);margin:20px 0 2px}
 .ctitle{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em;line-height:1.35}
 .vbox{border-radius:16px;padding:18px 18px 16px;margin-top:16px}
 .vbox.ok{background:var(--pine-soft)} .vbox.judge{background:var(--note-soft)}
@@ -649,12 +719,6 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
   </header>
   <div id="chkList">
     <div class="srch"><input id="cq" type="search" placeholder="예: 영화, 학원, 결혼식 또는 ㅇㅎ" autocomplete="off" aria-label="사례 검색"></div>
-    <div class="cats" id="ccats" role="tablist" aria-label="분야"></div>
-    <div class="legend">
-      <span><i class="vb ok">허가 대상</i></span><span><i class="vb judge">학교장 판단</i></span>
-      <span><i class="vb no">허가 안 됨</i></span><span><i class="vb other">다른 절차</i></span>
-      <span><i class="vb mix">상황별</i> 답에 따라 달라짐</span>
-    </div>
     <div class="hits" id="chits"></div>
     <button type="button" class="wizgo" id="wizGo">찾는 사례가 없나요? <b>질문 몇 개로 판별하기 →</b></button>
   </div>
@@ -662,7 +726,7 @@ button.textlink{background:none;border:none;font:inherit;font-size:13px;color:va
   <div class="foot">
     <p>판정은 참고용입니다. 허가 여부와 출석 인정은 학교(원)장의 결재로 정해지며,<br>학교 학칙에 따라 다를 수 있습니다.</p>
     <p style="margin-top:8px">판정 기준: 초·중등교육법 시행령 제48조 제5항, 2026 학교생활기록부 기재요령(전국 공통)<br>
-      <span class="gjtag">광주</span>표시는 광주광역시교육청 「2026학년도 학교(원)장 허가 교외체험학습 운영 요령」에만 있는 내용입니다.</p>
+      <span class="gjtag">광주 청사</span>표시는 광주광역시교육청 「2026학년도 학교(원)장 허가 교외체험학습 운영 요령」에만 있는 내용입니다.</p>
     <p class="credit">만든이 2026 최창훈</p>
   </div>
 </div>
@@ -2031,7 +2095,7 @@ var CATS = [["all","전체"],["trip","여행·방문"],["cul","여가·문화"],
 /* t 제목, k 찾는 말, v 판정, s 설명, q 좁히는 질문, how 알아둘 것, L 근거, gj 광주 표시, f 신청서 학습 형태 */
 var CASES = [
 /* ---- 여행·방문 ---- */
-{id:"trip", c:"trip", t:"가족여행(국내)", f:"가족동반 여행", main:1,
+{id:"trip", hint:"보호자 동행 ○ · 학생끼리 ✕", c:"trip", t:"가족여행(국내)", f:"가족동반 여행", main:1,
  k:"가족여행 여행 국내여행 제주 제주도 강원도 부산 휴가 가족나들이 나들이 콘도 리조트 호텔 펜션",
  v:"ok", s:"가족동반 여행은 기재요령이 예로 든 교외체험학습입니다.",
  q:{q:"누가 함께 가나요?", o:[
@@ -2040,12 +2104,12 @@ var CASES = [
     gj:"광주 요령은 보호자 동행을 원칙으로 하고, 어려우면 인솔 책임 성인을 위임인으로 적게 합니다(위임장은 신청서로 대신)."},
    {l:"학생끼리만 가요", v:"no", s:"보호자나 인솔 책임 성인 없이 학생끼리 가는 체험학습은 안전 문제로 허가되지 않습니다.",
     gj:"광주 요령은 보호자 또는 위임받은 성인의 동행을 요구합니다."}]},
- how:["학습계획서에 어디서 무엇을 보고 배울지 적어 주세요.","5일 이상 연속이면 기간 중 주 1회 이상 담임 선생님께 안전과 체험 장소를 알려야 합니다(광주)."],
+ how:["학습계획서에 어디서 무엇을 보고 배울지 적어 주세요.","5일 이상 연속이면 기간 중 주 1회 이상 담임 선생님께 안전과 체험 장소를 알려야 합니다(광주 청사)."],
  L:["KIND","L48","GJ"]},
 {id:"abroad", c:"trip", t:"해외 가족여행", f:"가족동반 여행",
  k:"해외여행 해외 외국 일본 중국 베트남 태국 필리핀여행 미국 유럽 괌 사이판 동남아 출국 비행기",
  v:"ok", s:"가족동반 여행은 해외도 허가 대상입니다. 보호자와 함께 가는 일정이어야 합니다.",
- how:["방학 앞뒤로 붙여 가는 경우 학교에서 출입국사실증명서나 항공권 같은 증빙을 요청할 수 있습니다(광주).",
+ how:["방학 앞뒤로 붙여 가는 경우 학교에서 출입국사실증명서나 항공권 같은 증빙을 요청할 수 있습니다(광주 청사).",
       "현지 학교나 어학원 수업이 일정에 들어 있으면 어학연수로 보아 허가되지 않습니다. ‘해외 현지 학교 체험’ 사례를 보세요.",
       "국외여행 신고서 등 추가 서류는 학교 규정에 따릅니다."],
  L:["KIND","GJ"]},
@@ -2062,12 +2126,12 @@ var CASES = [
  k:"축제 향토 지역행사 민속 전통행사 마을행사 불꽃축제 등축제 세계축제",
  v:"ok", s:"향토행사 참여는 기재요령이 예로 든 교외체험학습입니다.",
  L:["KIND"]},
-{id:"nature", c:"trip", t:"자연·생태 체험(캠핑·동물원·수족관)", f:"현장체험학습",
+{id:"nature", c:"trip", t:"자연·생태 체험", hint:"캠핑·동물원·수족관·갯벌·천문대", f:"현장체험학습",
  k:"캠핑 야영 동물원 수족관 아쿠아리움 생태 숲체험 갯벌 등산 농촌체험 농장 목장 천문대 수목원 국립공원",
  v:"ok", s:"자연과 생태를 직접 보고 배우는 활동은 현장체험학습으로 허가 대상입니다. 보호자가 함께해야 합니다.",
  how:["무엇을 관찰하고 체험할지 학습계획서에 적어 주세요."],
  L:["KIND","GJ"]},
-{id:"park", c:"trip", t:"놀이공원·워터파크·키즈카페", f:"가족동반 여행",
+{id:"park", hint:"여행 중 하루 ○ · 놀이만 ✕", c:"trip", t:"놀이공원·워터파크·키즈카페", f:"가족동반 여행",
  k:"놀이공원 테마파크 에버랜드 롯데월드 워터파크 키즈카페 스키장 눈썰매장 썰매장 놀이동산 레고랜드",
  v:"judge", s:"놀이시설 방문은 일정에 따라 판정이 달라집니다.",
  q:{q:"어떤 일정인가요?", o:[
@@ -2076,7 +2140,7 @@ var CASES = [
  L:["L48","KIND"]},
 
 /* ---- 여가·문화 ---- */
-{id:"movie", c:"cul", t:"영화 관람", f:"현장체험학습",
+{id:"movie", hint:"영화제·제작 체험 ○ · 개봉작 관람 ✕", c:"cul", t:"영화 관람", f:"현장체험학습",
  k:"영화 영화관 극장 시사회 영화제 cgv 메가박스 롯데시네마 개봉",
  v:"judge", s:"영화 관람은 법령에 따로 정한 것이 없어, 교육 목적이 있는지로 판정이 갈립니다.",
  q:{q:"어떤 관람인가요?", o:[
@@ -2085,7 +2149,7 @@ var CASES = [
    {l:"답사·여행과 함께해요", v:"ok", s:"예를 들어 역사 영화를 본 뒤 관련 유적지를 답사하는 계획이라면, 고적 답사나 가족동반 여행으로 허가될 수 있습니다."}]},
  how:["학습계획서에는 관람 목적, 교육과정이나 진로와의 연계, 다녀온 뒤 할 활동(감상문·토의 등)을 적습니다."],
  L:["L48","KIND"]},
-{id:"show", c:"cul", t:"공연·콘서트 관람", f:"현장체험학습",
+{id:"show", hint:"예술 교육 공연 ○ · 콘서트·팬미팅 ✕", c:"cul", t:"공연·콘서트 관람", f:"현장체험학습",
  k:"공연 콘서트 뮤지컬 연극 오페라 발레 음악회 오케스트라 국악 아이돌 가수 팬미팅",
  v:"judge", s:"공연의 성격에 따라 판정이 달라집니다.",
  q:{q:"어떤 공연인가요?", o:[
@@ -2096,7 +2160,7 @@ var CASES = [
  k:"전시회 박람회 엑스포 비엔날레 체험전 특별전 과학전 로봇전 페어",
  v:"ok", s:"전시회·박람회 견학은 보고 배우는 현장체험학습으로 허가 대상입니다.",
  L:["KIND"]},
-{id:"sports", c:"cul", t:"스포츠 경기 관람", f:"현장체험학습",
+{id:"sports", hint:"경기장 투어·여행 중 ○ · 경기만 ✕", c:"cul", t:"스포츠 경기 관람", f:"현장체험학습",
  k:"야구 축구 농구 배구 경기 직관 관람 프로야구 k리그 월드컵 올림픽 경기장 야구장 축구장",
  v:"judge", s:"경기 관람은 일정과 목적에 따라 판정이 달라집니다.",
  q:{q:"어떤 일정인가요?", o:[
@@ -2108,7 +2172,7 @@ var CASES = [
  k:"팬사인회 사인회 방청 녹화 공개방송 연예인 생일카페 굿즈",
  v:"no", soft:1, s:"연예 행사 참여나 방송 방청은 교육 목적을 인정받기 어려워 허가되지 않는 것이 일반적입니다.",
  L:["L48"]},
-{id:"rest", c:"cul", t:"생일·기념일 나들이, 휴식", f:"가족동반 여행",
+{id:"rest", hint:"가족여행 ○ · 휴식·놀이 ✕", c:"cul", t:"생일·기념일 나들이, 휴식", f:"가족동반 여행",
  k:"생일 기념일 결혼기념일 휴식 쉬고 쉬는날 피곤 늦잠 놀러",
  v:"judge", s:"무엇을 하느냐에 따라 판정이 달라집니다.",
  q:{q:"그날 무엇을 하나요?", o:[
@@ -2117,19 +2181,19 @@ var CASES = [
  L:["L48","KIND"]},
 
 /* ---- 진로·대회 ---- */
-{id:"rep", c:"car", t:"학교·교육청·국가 대표 대회", f:"",
+{id:"rep", do:"rep", ans:"출석인정결석", c:"car", t:"학교·교육청·국가 대표 대회", f:"",
  k:"학교대표 대표선수 시대표 도대표 국가대표 소년체전 전국체전 교육감배 훈련 선발전 합숙",
  v:"other", s:"학교장의 허가를 받은 대표 대회·훈련 참가는 교외체험학습 일수를 쓰지 않고 출석인정결석으로 처리합니다. 학교가 공문이나 참가 확인서로 처리하니 담임 선생님께 알려 주세요.",
  L:["REP"]},
-{id:"contest", c:"car", t:"대회·콩쿠르 개인 참가", f:"그 밖의 사유",
+{id:"contest", hint:"대표 대회 → 출석인정 · 개인 참가 △", c:"car", t:"대회·콩쿠르 개인 참가", f:"그 밖의 사유",
  k:"대회 콩쿠르 콩쿨 경연 경시대회 올림피아드 바둑 태권도 피아노 미술대회 체스 로봇대회 코딩대회 유소년 리그 클럽대회 대회참가",
  v:"judge", s:"어떤 자격으로 나가느냐에 따라 판정이 달라집니다.",
  q:{q:"어떤 자격으로 나가나요?", o:[
-   {l:"학교·교육청·국가 대표예요", v:"other", s:"대표 대회는 출석인정결석입니다. 교외체험학습 일수를 쓰지 않습니다."},
+   {l:"학교·교육청·국가 대표예요", v:"other", r:"출석인정결석", do:"rep", s:"대표 대회는 출석인정결석입니다. 교외체험학습 일수를 쓰지 않습니다."},
    {l:"개인이나 학원·클럽 소속이에요", v:"judge", s:"기재요령에 정한 내용이 없어 학교(원)장이 ‘교육상 필요’와 학칙에 비춰 판단합니다. 대회 요강과 참가 확인서를 준비해 담임 선생님과 먼저 상의하세요.",
     gj:"광주 요령은 노래·경연 등 각종 대회 개인 참가를 허가하지 않는 사유로 정하고 있습니다. 광주 지역 학교라면 허가되지 않습니다."}]},
  L:["L48","REP","GJ"]},
-{id:"audition", c:"car", t:"오디션·연예 활동", f:"그 밖의 사유",
+{id:"audition", hint:"오디션 △ · 연습·돈 받는 출연 ✕", c:"car", t:"오디션·연예 활동", f:"그 밖의 사유",
  k:"오디션 기획사 연습생 캐스팅 촬영 광고 모델 방송출연 출연 드라마 엑스트라 아역",
  v:"judge", s:"무엇을 하느냐에 따라 판정이 달라집니다.",
  q:{q:"무엇을 하나요?", o:[
@@ -2144,7 +2208,7 @@ var CASES = [
  v:"ok", s:"공공기관·대학·직업체험관에서 보고 배우는 진로 체험은 현장체험학습으로 허가 대상입니다.",
  how:["여러 날 묵는 사설 유료 캠프라면 ‘영어·과학·코딩 캠프’ 사례를 보세요."],
  L:["KIND"]},
-{id:"parentjob", c:"car", t:"부모 직장 행사 동행", f:"현장체험학습",
+{id:"parentjob", hint:"견학·직업 체험 ○ · 친목 행사 ✕ · 출장 △", c:"car", t:"부모 직장 행사 동행", f:"현장체험학습",
  k:"회사 직장 아빠회사 엄마회사 회사행사 체육대회 야유회 워크숍 가족초청 패밀리데이 출장 동행",
  v:"judge", s:"행사의 성격에 따라 판정이 달라집니다.",
  q:{q:"어떤 행사인가요?", o:[
@@ -2152,7 +2216,7 @@ var CASES = [
    {l:"직장 견학·자녀 대상 직업 체험이에요", v:"ok", s:"부모의 일터를 견학하거나 회사가 자녀를 대상으로 연 직업 체험 프로그램은 진로 체험으로 허가될 수 있습니다. 행사 안내문을 붙이면 좋습니다."},
    {l:"출장에 따라가요", v:"judge", s:"가족이 함께 여행하는 일정이면 ‘가족동반 여행’으로 신청합니다. 보호자가 일하는 동안 학생이 혼자 지내는 일정이면 허가되기 어렵습니다."}]},
  L:["L48","KIND"]},
-{id:"entrance", c:"car", t:"상급학교 면접·입시 설명회", f:"그 밖의 사유",
+{id:"entrance", hint:"면접·실기 △ · 설명회 ✕", c:"car", t:"상급학교 면접·입시 설명회", f:"그 밖의 사유",
  k:"면접 입시 입시설명회 입학설명회 설명회 국제중 특목고 영재고 과학고 예술중 예고 체육중 수시 실기시험",
  v:"judge", s:"무엇을 하러 가느냐에 따라 판정이 달라집니다.",
  q:{q:"무엇을 하러 가나요?", o:[
@@ -2161,15 +2225,15 @@ var CASES = [
  L:["L48"]},
 
 /* ---- 가정사 ---- */
-{id:"wedding", c:"fam", t:"가족 결혼식", f:"친·인척 방문",
+{id:"wedding", hint:"형제·자매 → 경조사 출석인정 · 친척 ○", c:"fam", t:"가족 결혼식", f:"친·인척 방문",
  link:{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},
  k:"결혼식 결혼 웨딩 예식 언니결혼 오빠결혼 누나결혼 형결혼 삼촌결혼 이모결혼 고모결혼 사촌결혼",
  v:"other", s:"누구의 결혼식이냐에 따라 처리가 달라집니다.",
  q:{q:"누구의 결혼식인가요?", o:[
-   {l:"형제·자매 등 가까운 가족이에요", v:"other", s:"가까운 가족의 결혼은 경조사 출석인정결석입니다. 교외체험학습 일수를 쓰지 않습니다. 인정 범위와 일수는 출결 한눈에서 확인하고 담임 선생님께 알려 주세요."},
+   {l:"형제·자매 등 가까운 가족이에요", v:"other", r:"경조사 출석인정", do:"fun", s:"가까운 가족의 결혼은 경조사 출석인정결석입니다. 교외체험학습 일수를 쓰지 않습니다. 인정 범위와 일수는 출결 한눈에서 확인하고 담임 선생님께 알려 주세요."},
    {l:"삼촌·이모·사촌 등 친척이에요", v:"ok", s:"경조사 출석인정 범위 밖이므로 ‘친·인척 방문’ 체험학습으로 신청합니다."}]},
  L:["FUN","KIND"]},
-{id:"funeral", c:"fam", t:"장례식·조문", f:"",
+{id:"funeral", do:"fun", ans:"경조사 출석인정", c:"fam", t:"장례식·조문", f:"",
  link:{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},
  k:"장례 장례식 조문 문상 발인 돌아가셔 돌아가심 사망 할머니상 할아버지상 상을당 부고",
  v:"other", s:"가족의 사망은 경조사 출석인정결석입니다. 관계에 따라 인정 일수가 다르니 출결 한눈에서 확인하세요. 인정 범위 밖의 친척이라면 담임 선생님께 처리 방법을 문의하세요.",
@@ -2179,26 +2243,26 @@ var CASES = [
  k:"제사 추도식 추모식 성묘 벌초 기일 차례 납골당",
  v:"ok", s:"친척 댁이나 선산을 방문하는 일정이므로 ‘친·인척 방문’으로 신청할 수 있습니다.",
  L:["KIND"]},
-{id:"moving", c:"fam", t:"이사", f:"",
+{id:"moving", hint:"새 지역 탐방 ○ · 이사 당일·이동 → 기타결석", c:"fam", t:"이사", f:"",
  k:"이사 이삿날 이사가 이사해 이삿짐 짐정리 집정리 전학 이주 새동네",
  v:"other", s:"이사와 관련된 일이 무엇이냐에 따라 처리가 달라집니다.",
  q:{q:"어떤 상황인가요?", o:[
-   {l:"이삿짐 정리·이사 당일 결석이에요", v:"other", s:"이사 당일이나 이삿짐 정리로 쉬는 날은 부득이한 가정 사정으로 보아 학교장 승인을 받는 ‘기타결석’으로 처리하는 것을 검토합니다. 미리 담임 선생님께 알리세요."},
-   {l:"다른 지역으로 이사하며 불가피하게 이동해요", v:"other", s:"먼 지역으로 옮기느라 생기는 불가피한 이동은 ‘기타결석’으로 처리하는 것을 검토합니다. 이동 일정을 담임 선생님과 미리 맞추세요."},
-   {l:"이사한 뒤 집 정리를 하려고 쉬어요", v:"other", s:"이사 뒤 집 정리를 위한 결석은 얼마나 불가피했는지에 따라 ‘기타결석’이나 ‘미인정결석’으로 처리됩니다. 학교(원)장이 사정을 보고 판단합니다."},
+   {l:"이삿짐 정리·이사 당일 결석이에요", v:"other", r:"기타결석 검토", do:"etc", s:"이사 당일이나 이삿짐 정리로 쉬는 날은 부득이한 가정 사정으로 보아 학교장 승인을 받는 ‘기타결석’으로 처리하는 것을 검토합니다. 미리 담임 선생님께 알리세요."},
+   {l:"다른 지역으로 이사하며 불가피하게 이동해요", v:"other", r:"기타결석 검토", do:"etc", s:"먼 지역으로 옮기느라 생기는 불가피한 이동은 ‘기타결석’으로 처리하는 것을 검토합니다. 이동 일정을 담임 선생님과 미리 맞추세요."},
+   {l:"이사한 뒤 집 정리를 하려고 쉬어요", v:"other", r:"기타결석 또는 미인정결석", do:"etc", s:"이사 뒤 집 정리를 위한 결석은 얼마나 불가피했는지에 따라 ‘기타결석’이나 ‘미인정결석’으로 처리됩니다. 학교(원)장이 사정을 보고 판단합니다."},
    {l:"새 지역의 역사·문화를 탐방해요", v:"ok", f:"고적 답사", s:"새로 살게 될 지역의 역사·문화 탐방처럼 실제로 보고 배우는 활동이 있으면 학칙에 따라 교외체험학습으로 허가될 수 있습니다. 학습계획서에 탐방할 곳과 배울 내용을 적어 주세요."},
-   {l:"이사하면서 전학 가요", v:"other", s:"전학 절차로 처리합니다. 전출일을 담임 선생님과 맞추면 결석 없이 옮길 수 있습니다."}]},
+   {l:"이사하면서 전학 가요", v:"other", r:"전학 절차", do:"move", s:"전학 절차로 처리합니다. 전출일을 담임 선생님과 맞추면 결석 없이 옮길 수 있습니다."}]},
  L:["ETC","UNEX","KIND"]},
-{id:"ceremony", c:"fam", t:"형제 졸업식·입학식 참석", f:"그 밖의 사유",
+{id:"ceremony", hint:"가족 행사 참석, 학교마다 판단", c:"fam", t:"형제 졸업식·입학식 참석", f:"그 밖의 사유",
  k:"졸업식 입학식 수료식 학위수여식 동생 형 누나 언니 오빠 졸업 입학 가족행사",
  v:"judge", s:"가족 행사 참석은 정한 규정이 없어 학교(원)장이 판단합니다. 반나절이면 반일 체험학습을 허가하는 학교도 있습니다.",
  how:["행사 시간과 장소를 알 수 있는 안내문을 붙이면 판단에 도움이 됩니다."],
  L:["L48"]},
-{id:"care", c:"fam", t:"가족 간병·동생 돌봄", f:"",
+{id:"care", do:"etc", ans:"기타결석", c:"fam", t:"가족 간병·동생 돌봄", f:"",
  k:"간병 병간호 돌봄 동생돌봄 동생보기 집안일 가사 엄마입원 아빠입원 봉양 보호자부재",
  v:"other", s:"가족 봉양이나 가사 조력 같은 부득이한 가정 사정은 체험학습이 아니라 학교장 승인을 받는 ‘기타결석’입니다.",
  L:["ETC"]},
-{id:"religion", c:"fam", t:"종교 행사", f:"그 밖의 사유",
+{id:"religion", hint:"학칙에 따라 판단 · 답사 성격이면 ○", c:"fam", t:"종교 행사", f:"그 밖의 사유",
  k:"종교 교회 성당 사찰 수련회 피정 예배 미사 법회 성지순례 템플스테이",
  v:"judge", s:"종교 행사에 대한 별도 규정은 없어 학교(원)장이 학칙에 비춰 판단합니다. 사찰·성지 방문처럼 문화유산 답사 성격이 있으면 고적 답사로 신청할 수 있습니다.",
  L:["L48","KIND"]},
@@ -2232,12 +2296,12 @@ var CASES = [
  L:["HOME"]},
 
 /* ---- 건강·기타 ---- */
-{id:"sick", c:"etc", t:"병원 진료·입원·수술", f:"",
+{id:"sick", do:"sick", ans:"질병결석", c:"etc", t:"병원 진료·입원·수술", f:"",
  k:"병원 진료 입원 수술 치과 교정 검진 건강검진 아파 아픔 감기 치료 재활 검사 한의원 물리치료",
  v:"other", s:"질병결석으로 처리합니다. 결석을 시작한 날부터 5일 이내(토·일·공휴일·재량휴업일 제외)에 진단서·진료확인서 등을 붙여 결석신고서를 내세요.",
  how:["진료만 받고 등교하면 지각·조퇴로 처리될 수 있습니다."],
  L:["SICK"]},
-{id:"quar", c:"etc", t:"감염병 등교중지", f:"",
+{id:"quar", do:"quar", ans:"출석인정결석", c:"etc", t:"감염병 등교중지", f:"",
  k:"감염병 독감 인플루엔자 수두 코로나 수족구 결핵 홍역 볼거리 유행성 등교중지 격리",
  v:"other", s:"의사 진단에 따라 학교장이 등교중지를 명하면 출석인정결석입니다. 체험학습 일수를 쓰지 않습니다.",
  L:["QUAR"]},
@@ -2264,9 +2328,9 @@ var WIZ = [
   {q:"돈을 내고 배우는 수업(학원·레슨·캠프·어학연수)이거나, 돈을 받는 일인가요?",
    o:[["네","no","학원 수강·어학연수 같은 사교육이나 대가를 받는 일은 교외체험학습으로 허가되지 않습니다."],["아니요",1]]},
   {q:"몸이 아프거나, 치료·감염병 때문인가요?",
-   o:[["네","other","질병결석(진단서 등 증빙)이나 감염병 등교중지(출석인정결석) 절차로 처리합니다."],["아니요",2]]},
+   o:[["네","other","질병결석(진단서 등 증빙)이나 감염병 등교중지(출석인정결석) 절차로 처리합니다.",0,null,null,"질병결석·등교중지"],["아니요",2]]},
   {q:"가족의 결혼·장례, 가족 돌봄 같은 집안 사정인가요?",
-   o:[["네","other","가족 경조사는 출석인정결석, 가족 돌봄 같은 부득이한 사정은 학교장 승인을 받는 기타결석으로 처리합니다. 담임 선생님께 알려 주세요.",0,null,{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"}],["아니요",3]]},
+   o:[["네","other","가족 경조사는 출석인정결석, 가족 돌봄 같은 부득이한 사정은 학교장 승인을 받는 기타결석으로 처리합니다. 담임 선생님께 알려 주세요.",0,null,{t:"출결 한눈에서 경조사 인정 일수 보기", u:"https://edu-hub-alpha-ten.vercel.app"},"경조사 출석인정·기타결석"],["아니요",3]]},
   {q:"어디서 무엇을 보고 배우는지 학습계획서에 적을 수 있나요?",
    o:[["네",4],["딱히 배우는 것은 없어요","no","보고 배우는 활동이 없으면 ‘교육상 필요’를 인정받기 어렵습니다. 주말이나 방학을 이용하세요.",1]]},
   {q:"보호자(또는 인솔을 맡길 성인)가 함께하나요?",
@@ -2275,7 +2339,7 @@ var WIZ = [
       ["아니요, 학생끼리 가요","no","보호자나 인솔 책임 성인 없이 학생끼리 가는 체험학습은 허가되지 않습니다.",0,"광주 요령은 보호자 또는 위임받은 성인의 동행을 요구합니다."]]}
 ];
 
-var CHK = {cat:"all", cur:null, ans:null, wiz:[]};
+var CHK = {all:false, cur:null, ans:null, wiz:[]};
 
 function nrm(s){ return String(s || "").toLowerCase().replace(/\s+/g, ""); }
 function kws(c){ return c.k.split(/\s+/).filter(function(w){ return w.length >= 2; }); }
@@ -2315,125 +2379,202 @@ function chkSearch(q){
   return out.map(function(x){ return x[1]; });
 }
 
-function caseBtn(c){
-  return '<button type="button" class="hit" data-c="' + c.id + '">' + esc(c.t) +
-         '<span class="vb ' + (c.q && !c.main ? "mix" : c.v) + '">' + (c.q && !c.main ? "상황별" : LV[c.v].b) + "</span></button>";
+/* 목록은 분야가 아니라 판정으로 묶는다. 판정이 갈리는 사례와 학교장 판단은 '상황에 따라' 칸으로 */
+var GROUPS = [
+  ["ok","○","허가 대상","신청서를 내면 학교(원)장이 검토해 허가합니다."],
+  ["mix","△","상황에 따라 달라요","무엇을 하느냐에 따라 판정이 갈리거나 학교마다 판단합니다. 눌러서 확인하세요."],
+  ["no","✕","허가 안 됨","체험학습으로 인정되지 않아 이 일로 쉬면 미인정 결석이 됩니다."],
+  ["other","→","다른 절차","체험학습 일수를 쓰지 않고 따로 정해진 절차로 처리합니다."]
+];
+var GSYM = {ok:"○", mix:"△", no:"✕", other:"→"};
+var FREQ = ["movie","park","academy","contest","wedding","moving","sick","abroad"];
+
+function grp(c){ return (c.q && !c.main) || c.v === "judge" ? "mix" : c.v; }
+function oneLine(c){
+  var g = grp(c);
+  if (g === "mix") return c.hint || "상황에 따라 판정이 달라집니다";
+  if (g === "other") return c.ans || "다른 절차로 처리";
+  if (g === "no") return "미인정 결석이에요";
+  return c.hint ? "허가 대상 · " + c.hint : "신청하면 허가 대상이에요";
+}
+function sym(g){ return '<span class="sym ' + g + '" aria-hidden="true">' + GSYM[g] + "</span>"; }
+function chip(c){
+  var g = grp(c);
+  return '<button type="button" class="vchip ' + g + '" data-c="' + c.id + '" aria-label="' + esc(c.t) + ", " + GROUPS.filter(function(x){ return x[0] === g; })[0][2] + '">' +
+         sym(g) + esc(c.t) + (g === "other" && c.ans ? " <small>" + esc(c.ans) + "</small>" : "") + "</button>";
+}
+function mcard(c){
+  return '<button type="button" class="mcard" data-c="' + c.id + '"><b>' + esc(c.t) + '</b><span class="hint">' + esc(oneLine(c)) + "</span></button>";
+}
+function rcard(c){
+  var g = grp(c);
+  return '<button type="button" class="rcard ' + g + '" data-c="' + c.id + '">' + sym(g) +
+         '<span class="tx"><b>' + esc(c.t) + "</b><span>" + esc(oneLine(c)) + "</span></span></button>";
 }
 
 function renderChkList(){
   $("chkList").hidden = false; $("chkCase").hidden = true;
-  var cats = $("ccats");
-  cats.innerHTML = CATS.map(function(x){
-    return '<button type="button" role="tab" data-cat="' + x[0] + '" class="' + (CHK.cat === x[0] ? "on" : "") +
-           '" aria-selected="' + (CHK.cat === x[0]) + '">' + x[1] + "</button>";
-  }).join("");
-  Array.prototype.forEach.call(cats.children, function(b){
-    b.onclick = function(){ CHK.cat = b.dataset.cat; $("cq").value = ""; renderChkList(); };
-  });
-
   var q = $("cq").value.trim(), box = $("chits"), h = "";
   if (q){
     var hits = chkSearch(q);
-    h = hits.length ? hits.map(caseBtn).join("")
+    h = hits.length ? '<p class="fqlab">' + hits.length + "개 사례</p>" + hits.map(rcard).join("")
       : '<p class="empty">‘' + esc(q) + '’에 맞는 사례가 없습니다.<br>아래 질문형 판별을 써 보세요.</p>';
   } else {
-    CATS.forEach(function(x){
-      if (x[0] === "all" || (CHK.cat !== "all" && CHK.cat !== x[0])) return;
-      var list = CASES.filter(function(c){ return c.c === x[0]; });
-      if (CHK.cat === "all") h += '<p class="cgroup">' + x[1] + "</p>";
-      h += list.map(caseBtn).join("");
-    });
+    h += '<p class="fqlab">자주 찾는 사례</p><div class="vchips">' +
+         FREQ.map(function(id){ return chip(CASE_BY[id]); }).join("") + "</div>";
+    h += '<button type="button" class="allbtn' + (CHK.all ? " open" : "") + '" id="allBtn" aria-expanded="' + !!CHK.all + '">' +
+         (CHK.all ? "전체 사례 접기" : "전체 사례 " + CASES.length + "개 보기") + "</button>";
+    if (CHK.all){
+      GROUPS.forEach(function(G){
+        var list = CASES.filter(function(c){ return grp(c) === G[0]; });
+        if (!list.length) return;
+        h += '<section class="vgroup ' + G[0] + '"><h3>' + sym(G[0]) + G[2] + "<em>" + list.length + "개</em></h3>" +
+             '<p class="gd">' + G[3] + "</p>" +
+             (G[0] === "mix" ? list.map(mcard).join("") : '<div class="vchips">' + list.map(chip).join("") + "</div>") +
+             "</section>";
+      });
+    }
   }
   box.innerHTML = h;
-  Array.prototype.forEach.call(box.querySelectorAll(".hit"), function(b){
+  Array.prototype.forEach.call(box.querySelectorAll("[data-c]"), function(b){
     b.onclick = function(){ openCase(b.dataset.c, true); };
   });
+  if ($("allBtn")) $("allBtn").onclick = function(){ CHK.all = !CHK.all; renderChkList(); };
 }
 
-function vbox(v, s, soft, gj){
-  var L = LV[v];
-  return '<div class="vbox ' + v + '"><span class="vb ' + v + '">' + L.b + "</span>" +
-         "<h3>" + (soft ? SOFT.h : L.h) + "</h3>" +
-         '<p class="s">' + esc(s) + "</p>" +
-         (gj ? '<p class="gjnote"><span class="gjtag">광주</span>' + esc(gj) + "</p>" : "") +
-         '<p class="vd">' + (soft ? SOFT.d : L.d) + "</p></div>";
+/* 판정 하나를 결론 → 이유 → 할 일 순서로 보여 준다 */
+var VG = {ok:"ok", judge:"mix", no:"no", other:"other"};
+var HEAD = {ok:"신청할 수 있어요", judge:"학교(원)장이 판단해요", no:"허가되지 않아요"};
+var STEPS = {
+  ok:["신청 기한 안에 신청서와 학습계획서를 내요.","담임 선생님의 허가(허가서나 문자)를 받은 뒤 다녀와요.","다녀와서 결과보고서를 내요. 내야 출석으로 인정돼요."],
+  judge:["신청하기 전에 담임 선생님과 먼저 상의해요.","행사 안내문 같은 자료를 붙여 신청서와 학습계획서를 내요.","허가를 받은 뒤에만 다녀와요. 허가 없이 가면 미인정 결석이에요."],
+  no:["이 일로는 체험학습을 신청하지 않아요.","주말이나 방학처럼 수업이 없는 날을 이용해요.","그대로 결석하면 미인정 결석으로 처리돼요."],
+  other:["담임 선생님께 미리 알려요.","학교가 안내하는 서류를 내요."],
+  rep:["대회 일정을 담임 선생님께 알려요.","학교(지도 교사)가 공문이나 참가 확인서로 처리해요."],
+  fun:["담임 선생님께 바로 알려요.","학교가 요청하면 청첩장·부고 같은 증빙을 내요.","인정 일수는 관계마다 달라요. 출결 한눈에서 확인하세요."],
+  etc:["미리 담임 선생님께 사정을 알려요.","결석신고서를 내고 학교(원)장의 승인을 받아요."],
+  move:["전출할 날을 담임 선생님과 정해요.","새 주소지로 전입신고를 하고 새 학교로 전학 절차를 밟아요."],
+  sick:["결석을 시작한 날부터 5일 이내(토·일·공휴일·재량휴업일 빼고)에 결석신고서를 내요.","진단서나 진료확인서 같은 증빙을 붙여요."],
+  quar:["병원에서 감염병 진단서(소견서)를 받아요.","담임 선생님께 알리고 등교중지 기간을 확인해요.","등교할 때 학교가 안내하는 서류를 내요."]
+};
+function panel(res, c, solo){
+  var v = res.v, g = VG[v];
+  var head = v === "other" ? (res.r || c.ans || "다른 절차로 처리해요") : (res.soft ? "허가되기 어려워요" : HEAD[v]);
+  var steps = STEPS[res.do || (res === c ? c.do : null) || v];
+  var gj = res.gj || c.gj;
+  var h = '<div class="pan ' + g + (solo ? " solo" : "") + '">' +
+          '<p class="pk">' + sym(g) + LV[v].b + "</p><h3>" + esc(head) + "</h3>" +
+          '<p class="s">' + esc(res.s) + "</p>" +
+          (gj ? '<p class="gjnote"><span class="gjtag">광주 청사</span>' + esc(gj) + "</p>" : "") +
+          '<p class="do">이렇게 하세요</p><ol class="steps">' +
+          steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
+  var lk = res.link || (v === "other" && c.link);
+  if (lk) h += '<a class="btn outline" href="' + lk.u + '" target="_blank" rel="noopener">' + esc(lk.t) + " ↗</a>";
+  if (v === "ok" || v === "judge") h += '<button type="button" class="btn use-it">이 사유로 날짜 고르기</button>';
+  if (v === "judge"){
+    h += '<details class="more"><summary>학교(원)장이 살펴보는 것</summary><div class="body"><ul class="howl">' +
+         "<li>교육상 필요: 무엇을 보고 배우는지, 교육과정·진로와 이어지는지</li>" +
+         "<li>학칙이 정한 연간 일수와 1회 연속 일수 안인지</li>" +
+         "<li>보호자 동의와 동행, 학생 안전</li>" +
+         "<li>학습계획서 내용과, 다녀온 뒤 보고서로 확인할 수 있는지</li></ul></div></details>";
+  }
+  return h + "</div>";
+}
+function oneRes(o){
+  if (o.v === "other") return o.r || "다른 절차";
+  if (o.soft) return "허가되기 어려움";
+  return LV[o.v].b;
 }
 
 function lawsHtml(ids){
   if (!ids || !ids.length) return "";
-  return '<p class="csub">근거</p><div class="laws">' + ids.map(function(id){
+  return '<details class="more"><summary>근거 보기 (' + ids.length + ')</summary><div class="body laws">' + ids.map(function(id){
     var L = LAWS[id];
-    return "<p><b>" + (id === "GJ" ? '<span class="gjtag">광주</span>' : "") + esc(L.t) + "</b>" + esc(L.d) + "</p>";
-  }).join("") + "</div>";
+    return "<p><b>" + (id === "GJ" ? '<span class="gjtag">광주 청사</span>' : "") + esc(L.t) + "</b>" + esc(L.d) + "</p>";
+  }).join("") + "</div></details>";
+}
+
+/* 갈림길 한 줄: 기호 + 상황 + 짧은 결론. 누르면 그 아래로 결론 상자가 펼쳐진다 */
+function branchRow(o, idx, on, attr, c){
+  var g = VG[o.v];
+  return '<div class="br ' + g + (on ? " on" : "") + '"><button type="button" ' + attr + '="' + idx + '" aria-expanded="' + on + '">' +
+         sym(g) + '<span class="bl">' + esc(o.l) + "<small>" + esc(oneRes(o)) + "</small></span>" +
+         '<span class="chev" aria-hidden="true"></span></button>' +
+         (on ? panel(o, c, false) : "") + "</div>";
 }
 
 function renderCase(){
   $("chkList").hidden = true; $("chkCase").hidden = false;
-  var box = $("chkCase"), h = "", res = null, c;
+  var box = $("chkCase"), h = "", c, sel = null;
 
   if (CHK.cur === "_wiz"){
+    c = {t:"", f:"그 밖의 사유", L:["L48","KIND"]};
     h += '<p class="ccat">찾는 사례가 없을 때</p><h2 class="ctitle">질문으로 판별하기</h2>';
     var step = 0;
     for (var i = 0; i <= CHK.wiz.length && step !== null; i++){
       var W = WIZ[step], pick = CHK.wiz[i];
-      h += '<div class="cq"><p class="q">' + esc(W.q) + '</p><div class="opts">' +
-           W.o.map(function(o, j){
-             return '<button type="button" class="opt' + (pick === j ? " on" : "") + '" data-w="' + i + '" data-j="' + j + '">' + esc(o[0]) + "</button>";
-           }).join("") + "</div></div>";
+      h += '<p class="pickq">' + (i + 1) + ". " + esc(W.q) + '</p><div class="branches">';
+      W.o.forEach(function(o, j){
+        var fin = typeof o[1] !== "number";
+        var r = fin ? {l:o[0], v:o[1], s:o[2], soft:o[3], gj:o[4], link:o[5], f:"그 밖의 사유"} : null;
+        if (fin && r.v === "other") r.r = o[6] || "다른 절차";
+        var on = pick === j;
+        if (fin){
+          h += branchRow(r, i + "_" + j, on, "data-w", c);
+          if (on) sel = r;
+        } else {
+          h += '<div class="br' + (on ? " on" : "") + '"><button type="button" data-w="' + i + "_" + j + '" aria-pressed="' + on + '">' +
+               '<span class="bl">' + esc(o[0]) + "<small>" + (on ? "다음 질문으로 ↓" : "다음 질문") + "</small></span></button></div>";
+        }
+      });
+      h += "</div>";
       if (pick === undefined) break;
-      var o = W.o[pick];
-      if (typeof o[1] === "number") step = o[1];
-      else { res = {v:o[1], s:o[2], soft:o[3], gj:o[4], link:o[5], f:"그 밖의 사유"}; step = null; }
+      var o2 = W.o[pick];
+      step = typeof o2[1] === "number" ? o2[1] : null;
     }
-    c = {t:"", f:"그 밖의 사유", L:["L48","KIND"]};
   } else {
     c = CASE_BY[CHK.cur];
     if (!c){ CHK.cur = null; renderChkList(); return; }
     var catName = (CATS.filter(function(x){ return x[0] === c.c; })[0] || ["",""])[1];
     h += '<p class="ccat">' + catName + '</p><h2 class="ctitle">' + esc(c.t) + "</h2>";
     if (c.q){
-      h += '<div class="cq"><p class="q">' + esc(c.q.q) + '</p><div class="opts">' +
-           c.q.o.map(function(o, j){
-             return '<button type="button" class="opt' + (CHK.ans === j ? " on" : "") + '" data-a="' + j + '">' + esc(o.l) + "</button>";
-           }).join("") + "</div></div>";
-      if (CHK.ans !== null && c.q.o[CHK.ans]) res = c.q.o[CHK.ans];
-      else if (c.main) res = c;
-    } else res = c;
+      h += '<p class="pickq">' + esc(c.q.q) + "<small>해당하는 줄을 누르면 할 일이 펼쳐집니다.</small></p>" +
+           '<div class="branches">' +
+           c.q.o.map(function(o, j){ return branchRow(o, j, CHK.ans === j, "data-a", c); }).join("") + "</div>";
+      if (CHK.ans !== null) sel = c.q.o[CHK.ans];
+    } else {
+      h += panel(c, c, true);
+      sel = c;
+    }
   }
 
-  if (res) h += vbox(res.v, res.s, res.soft, res.gj || c.gj);
-  else h += '<div class="vbox wait">' + (CHK.cur === "_wiz" ? "질문에 답하면 판정이 나옵니다." : "위 질문에 답하면 판정이 나옵니다.") + "</div>";
-
-  var lk = res && (res.link || (res.v === "other" && c.link));
-  if (lk) h += '<a class="btn outline" style="margin-top:16px" href="' + lk.u + '" target="_blank" rel="noopener">' + esc(lk.t) + " ↗</a>";
-  if (res && (res.v === "ok" || res.v === "judge")){
-    h += '<button type="button" class="btn" id="useIt" style="margin-top:16px">이 사유로 날짜 고르기</button>';
-  }
   if (c.how && c.how.length){
-    h += '<p class="csub">알아둘 것</p><ul class="howl">' + c.how.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
-  }
-  if (res && res.v === "judge"){
-    h += '<p class="csub">학교(원)장이 살펴보는 것</p><ul class="howl">' +
-         "<li>교육상 필요: 무엇을 보고 배우는지, 교육과정·진로와 이어지는지</li>" +
-         "<li>학칙이 정한 연간 일수와 1회 연속 일수 안인지</li>" +
-         "<li>보호자 동의와 동행, 학생 안전</li>" +
-         "<li>학습계획서의 내용과, 다녀온 뒤 보고서로 확인할 수 있는지</li></ul>";
+    h += '<details class="more" open><summary>알아둘 것</summary><div class="body"><ul class="howl">' +
+         c.how.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></details>";
   }
   h += lawsHtml(c.L);
   box.innerHTML = h;
 
-  Array.prototype.forEach.call(box.querySelectorAll(".opt[data-a]"), function(b){
-    b.onclick = function(){ var j = +b.dataset.a; CHK.ans = (CHK.ans === j) ? null : j; renderCase(); };
+  Array.prototype.forEach.call(box.querySelectorAll("[data-a]"), function(b){
+    b.onclick = function(){ var j = +b.dataset.a; CHK.ans = (CHK.ans === j) ? null : j; renderCase(); keepInView(b.dataset.a, "data-a"); };
   });
-  Array.prototype.forEach.call(box.querySelectorAll(".opt[data-w]"), function(b){
+  Array.prototype.forEach.call(box.querySelectorAll("[data-w]"), function(b){
     b.onclick = function(){
-      var i = +b.dataset.w, j = +b.dataset.j;
+      var p = b.dataset.w.split("_"), i = +p[0], j = +p[1];
+      var same = CHK.wiz[i] === j && CHK.wiz.length === i + 1;
       CHK.wiz = CHK.wiz.slice(0, i);
-      CHK.wiz[i] = j;
-      renderCase();
+      if (!same) CHK.wiz[i] = j;
+      renderCase(); keepInView(b.dataset.w, "data-w");
     };
   });
-  if ($("useIt")) $("useIt").onclick = function(){ useCase(c, res); };
+  Array.prototype.forEach.call(box.querySelectorAll(".use-it"), function(b){
+    b.onclick = function(){ useCase(c, sel); };
+  });
+}
+/* 다시 그린 뒤 누른 줄이 화면 밖으로 밀려나지 않게 */
+function keepInView(v, attr){
+  var el = document.querySelector("[" + attr + '="' + v + '"]');
+  if (el){ var r = el.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight - 120) window.scrollBy({top:r.top - 90, behavior:"smooth"}); }
 }
 
 function renderChk(){
@@ -2441,12 +2582,14 @@ function renderChk(){
   /* 사례를 보고 있으면 '사례 목록'이 첫 되돌아가기, 목록이면 '달력으로' */
   $("chkBack").textContent = CHK.cur ? "사례 목록" : "달력으로";
   $("chkHome").hidden = !CHK.cur;
+  /* 사례를 열면 큰 제목·안내를 숨겨 본론이 바로 보이게 */
+  $("check").querySelector("header").hidden = !!CHK.cur;
   if (CHK.cur) renderCase(); else renderChkList();
 }
 
 /* 판별기 열기. 히스토리 깊이(d)를 남겨 '달력으로'가 한 번에 돌아가게 한다. */
 function openChk(caseId){
-  CHK.cur = null; CHK.ans = null; CHK.wiz = []; CHK.cat = "all";
+  CHK.cur = null; CHK.ans = null; CHK.wiz = [];
   if ($("cq")) $("cq").value = "";
   VIEW = "check";
   try{ history.pushState({v:"check", d:1}, "", cleanHref()); }catch(e){}
