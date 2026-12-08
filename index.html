@@ -2388,6 +2388,28 @@ function bestCase(txt){
   return best;
 }
 
+/* 학교 연장통 바로가기(?q=)가 판별기 사례를 가리키면 그 사례를 연다.
+   신청 기한을 묻는 말(기한·마감·며칠…)이면 사례가 아니라 계산 화면 안내로 보낸다. */
+var Q_GENERIC = /^(교외|체험|학습|체험학습|교외체험|교외체험학습|현장체험학습|학교장|학교|허가|신청|결석|출석|인정|가능|사유|학생|아이|사례|판단|판별|되나|되나요|돼요|되요|가요|해도|하면)$/;
+var Q_DEADLINE = /기한|마감|며칠|언제까지|계산|날짜|달력|보고서|반일|차감|일수/;
+function caseFromQ(q){
+  q = String(q || "");
+  if (!q.trim() || Q_DEADLINE.test(q)) return null;
+  var words = q.split(/[\s,·]+/).map(nrm).filter(function(w){ return w.length >= 2 && !Q_GENERIC.test(w); });
+  if (!words.length) return null;
+  var best = null, bs = 0;
+  CASES.forEach(function(c){
+    var tn = nrm(c.t), ks = kws(c).map(nrm), sc = 0;
+    words.forEach(function(w){
+      if (tn.indexOf(w) >= 0) sc += w.length * 3;
+      else if (ks.some(function(k){ return k === w; })) sc += w.length * 2;
+      else if (ks.some(function(k){ return k.indexOf(w) >= 0 || (k.length >= 2 && w.indexOf(k) >= 0); })) sc += w.length;
+    });
+    if (sc > bs){ bs = sc; best = c; }
+  });
+  return bs >= 2 ? best.id : null;
+}
+
 /* 판별기 검색: 제목, 초성, 찾는 말 */
 function chkSearch(q){
   var qn = nrm(q);
@@ -2619,7 +2641,9 @@ function keepInView(v, attr){
 function renderChk(){
   if (cfg.name) $("chkKicker").textContent = cfg.name;
   /* 사례를 보고 있으면 '사례 목록'이 첫 되돌아가기, 목록이면 '달력으로' */
-  $("chkBack").textContent = CHK.cur ? "사례 목록" : "달력으로";
+  var homeLabel = CHK.from === "pick" ? "학교 고르기" : "달력으로";
+  $("chkBack").textContent = CHK.cur ? "사례 목록" : homeLabel;
+  $("chkHome").textContent = homeLabel;
   $("chkHome").hidden = !CHK.cur;
   /* 사례를 열면 큰 제목·안내를 숨겨 본론이 바로 보이게 */
   $("check").querySelector("header").hidden = !!CHK.cur;
@@ -2629,6 +2653,7 @@ function renderChk(){
 /* 판별기 열기. 히스토리 깊이(d)를 남겨 '달력으로'가 한 번에 돌아가게 한다. */
 function openChk(caseId){
   CHK.cur = null; CHK.ans = null; CHK.wiz = [];
+  CHK.from = VIEW;                         /* 학교 고르기 화면에서 왔는지(바로가기로 들어온 경우) */
   if ($("cq")) $("cq").value = "";
   VIEW = "check";
   try{ history.pushState({v:"check", d:1}, "", cleanHref()); }catch(e){}
@@ -2652,6 +2677,10 @@ function useCase(c, res){
   var back = (history.state && history.state.d) || 0;
   if (back) history.go(-back); else setView("app", false);
   setTimeout(function(){
+    if (VIEW === "pick"){                  /* 학교를 아직 안 골랐으면 사유만 담아 두고 학교부터 고르게 */
+      toast("사유를 담았어요. 다니는 학교를 고르면 날짜를 고를 수 있어요");
+      return;
+    }
     if (VIEW !== "app") setView("app", false);
     renderOpts(); judge(); fillMsg();
     if (state.start && state.end){ render(); $("out").scrollIntoView({behavior:"smooth"}); }
@@ -2803,6 +2832,10 @@ async function boot(){
   $("until").textContent = LUNAR_UNTIL + "년";
 
   var params0 = new URLSearchParams(location.search);
+  /* ?q= 가 판별기 사례를 가리키면 화면을 연 뒤 그 사례로 간다 (?case=사례id 도 받음) */
+  var CASEQ = (params0.get("case") && CASE_BY[params0.get("case")]) ? params0.get("case") : caseFromQ(FIND_Q);
+  if (CASEQ) FIND_Q = "";
+  try{ if (params0.get("case")){ var u1 = new URL(location.href); u1.searchParams.delete("case"); history.replaceState(history.state, "", u1.pathname + u1.search); } }catch(e){}
   var wantsAdmin = params0.get("admin") === "1";
   if (/^#\/?admin$/i.test(INIT_HASH)) wantsAdmin = true;   /* 예전 해시 링크도 받아준다 */
   WANTS_ADMIN = wantsAdmin;
@@ -2819,7 +2852,8 @@ async function boot(){
       if (!want || !(await applySchool(want))){
         showPick(false);
         wire();
-        setTimeout(findOnOpen, 60);
+        if (CASEQ) setTimeout(function(){ openChk(CASEQ); }, 60);
+        else setTimeout(findOnOpen, 60);
         return;
       }
       syncSc(want, false);            /* 새로고침으로 들어온 날짜를 지우지 않는다 */
@@ -2828,6 +2862,7 @@ async function boot(){
   startApp();
   wire();
   if (cfg.sc) refreshSchool(cfg.sc);
+  if (CASEQ) setTimeout(function(){ openChk(CASEQ); }, 80);
 }
 
 function startApp(push){
